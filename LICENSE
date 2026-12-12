@@ -1,0 +1,39 @@
+Copyright (c) 2026 Jesse Caine Brocius / Nascent Labs & Technologies, LLC.
+All Rights Reserved.
+
+PROPRIETARY SOFTWARE — EVALUATION AND INSPECTION ONLY
+
+1. Ownership & Reservation of Rights
+This software, its source code, C-ABI interface definitions, and accompanying
+documentation ("Software") are the proprietary and confidential intellectual
+property of Nascent Labs & Technologies, LLC ("Licensor"), developed exclusively
+at private expense. Except as expressly stated herein, no license, right, or
+interest in any patent, copyright, trade secret, or trademark is granted.
+
+2. Permitted Evaluation Use
+Permission is granted solely to view, compile, and run the Software in a
+non-production, non-commercial environment for technical evaluation, security
+auditing, and interface compatibility review.
+
+3. Restrictions
+Without a separate written Commercial License or Government Other Transaction
+Agreement (OTA) executed by Licensor, you may not:
+  (a) deploy or use the Software in production or commercial operations;
+  (b) redistribute, sublicense, sell, or publish the Software or derivative works;
+  (c) remove or obscure any copyright, patent, or DFARS data rights notices.
+
+4. U.S. Government Restricted Rights (DFARS 252.227-7014 / 252.227-7017)
+This Software is Commercial Computer Software / Noncommercial Computer Software
+developed exclusively at private expense. Any use, modification, reproduction,
+release, performance, display, or disclosure by the U.S. Government is subject
+strictly to the Restricted Rights assertions set forth in docs/DFARS_DATA_RIGHTS.md
+and the applicable contract or OTA under 10 U.S.C. § 4022.
+
+5. Disclaimer
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+Licensing & OTA Inquiries:
+Nascent Labs & Technologies, LLC | North Las Vegas, NV
+jessebrocius@gmail.com
