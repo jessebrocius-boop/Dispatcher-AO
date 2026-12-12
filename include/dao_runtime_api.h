@@ -48,7 +48,7 @@ extern "C" {
 
 #define DAO_MAX_NODES         150u
 #define DAO_HASH_BYTES        32u
-#define DAO_TELEMETRY_BYTES   64u
+#define DAO_TELEMETRY_BYTES   80u
 
 /* =========================================================================
  * Deterministic Status Codes
@@ -106,6 +106,14 @@ typedef struct dao_enclave_telemetry_t {
     uint8_t  state_root_sha256[DAO_HASH_BYTES];
     uint8_t  prev_root_sha256[DAO_HASH_BYTES];
 } dao_enclave_telemetry_t;
+
+#if defined(__cplusplus) && __cplusplus >= 201103L
+static_assert(sizeof(dao_enclave_telemetry_t) == DAO_TELEMETRY_BYTES,
+              "dao_enclave_telemetry_t size must match DAO_TELEMETRY_BYTES");
+#elif defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+_Static_assert(sizeof(dao_enclave_telemetry_t) == DAO_TELEMETRY_BYTES,
+               "dao_enclave_telemetry_t size must match DAO_TELEMETRY_BYTES");
+#endif
 
 /* =========================================================================
  * Enclave Lifecycle & Deterministic Execution Entry Points

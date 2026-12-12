@@ -9,7 +9,7 @@ Pursuant to **DFARS 252.227-7017**, the Offeror asserts that the Technical Data 
 
 | Technical Data or Computer Software to be Furnished With Restrictions | Basis for Assertion | Asserted Rights Category | Name of Person Asserting Restrictions |
 | :--- | :--- | :--- | :--- |
-| **AOLS Deterministic Scheduler Kernel** (`src/scheduler_kernel.cpp`, `include/scheduler.hpp`) | Developed exclusively at private expense by Nascent Labs & Technologies, LLC | Restricted Rights (DFARS 252.227-7014) | Nascent Labs & Technologies, LLC |
+| **AOLS Deterministic Scheduler Kernel** (`src/scheduler_kernel.cpp`) | Developed exclusively at private expense by Nascent Labs & Technologies, LLC | Restricted Rights (DFARS 252.227-7014) | Nascent Labs & Technologies, LLC |
 | **Harmonic & Acoustic Modulation Engine** (`include/ao_modulation.hpp`, `tests/test_modulation.cpp`) | Developed exclusively at private expense; covered under U.S. Patent App. `19/467,882` | Restricted Rights (DFARS 252.227-7014) | Nascent Labs & Technologies, LLC |
 | **C-ABI Enclave Interface Control Document** (`include/dao_runtime_api.h`) | Developed exclusively at private expense as proprietary host-enclave FFI specification | Limited Rights / Restricted Rights (DFARS 252.227-7013 / -7014) | Nascent Labs & Technologies, LLC |
 | **Event Contract & Epoch-Sentry Schema** (`docs/Event_Contract_Schema.md`) | Developed exclusively at private expense; formal state-machine invariants | Limited Rights (DFARS 252.227-7013) | Nascent Labs & Technologies, LLC |
