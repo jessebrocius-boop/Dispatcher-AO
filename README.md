@@ -1,7 +1,7 @@
 # Dispatcher AO — Asynchronous Orchestration & Telemetry Kernel
 **Organization:** Nascent Labs & Technologies  
-**Version:** 0.2.0-matrix-integrated  
-**Build Baseline:** MCE / C++17 Core Engine  
+**Version:** v0.3.0-icd-enclave<br>
+**Build Baseline:** MCE / C++17 Core Engine & C11 Enclave ABI
 
 ---
 
@@ -12,6 +12,7 @@ Dispatcher AO is a high-assurance asynchronous orchestration kernel designed for
 Key architecture components:
 - **Scheduler Kernel (`src/scheduler_kernel.cpp`):** Core scheduling loop.
 - **Modulation Headers (`include/ao_modulation.hpp`):** Telemetry modulation matrices.
+- **Runtime API (`include/dao_runtime_api.h`):** Zero-allocation C-ABI enclave interface, 80-byte `DAO_TELEMETRY_BYTES` contract.
 
 ---
 
@@ -21,15 +22,18 @@ Key architecture components:
 Dispatcher-AO/
 ├── include/              # Public headers
 │   ├── ao_modulation.hpp # Dispatcher modulation algorithms
+│   ├── dao_runtime_api.h # Zero-allocation C-ABI enclave interface
 │   └── scheduler.hpp     # Task scheduling declarations
 ├── src/                  # Implementation
 │   └── scheduler_kernel.cpp
 ├── tests/                # Test suites
 │   └── test_modulation.cpp # Standalone unit verification suite for matrix bounds
 ├── docs/
+│   ├── DFARS_DATA_RIGHTS.md
 │   ├── Event_Contract_Schema.md
 │   ├── index.html
 │   └── section3_appendix.md  # Software-level validation & compiler verification notes
+├── LICENSE               # Proprietary evaluation-only license and rights notice
 ├── build.bat             # Automated MSVC x64 environment discovery & build script
 ├── .gitignore            # Binary and transient build artifact exclusion rules
 ├── MANIFEST.sha256       # Cryptographic hashes for deterministic builds
@@ -50,7 +54,7 @@ Every telemetry vector processed by `ao_modulation` and `AolsKernel` must satisf
 
 ---
 
-## 4. Cryptographic IP & Artifact Verification (`v0.2.0-matrix-integrated`)
+## 4. Cryptographic IP & Artifact Verification (`v0.3.0-icd-enclave`)
 
 To ensure deterministic reproducibility and audit trail integrity across local and remote environments, core source artifacts are anchored via SHA-256 digests:
 
@@ -58,15 +62,20 @@ To ensure deterministic reproducibility and audit trail integrity across local a
 | --- | --- | --- |
 | `src/scheduler_kernel.cpp` | AOLS Kernel Core | `447450171EF376CFC9D5961AF4FE5B20459116DB824317BB4395B1211A7D99C3` |
 | `include/ao_modulation.hpp` | Modulation Matrix Header | `DED4A39ADAD182AA3DBDE3A7CD0E130C96336EC1287B5DF20CA53B4656C95A16` |
+| `include/dao_runtime_api.h` | C-ABI Enclave Runtime Interface | `CB90EB3C8A8A1587A7BA798F45D56DD181FABDBA0A14DD9F6F788505948857D4` |
+| `docs/Event_Contract_Schema.md` | Event Contract & Epoch-Sentry Schema | `663AAB673E1EE7429EF3411E7CA38F2D2ED9E27B7C3CB466CBBF1FF4BA0CFB85` |
+| `docs/DFARS_DATA_RIGHTS.md` | DFARS Data Rights Assertions | `86946DBE101D042656F14813519A4C484196E0317691DE6926523BCD6B69A7E6` |
+| `LICENSE` | Proprietary Evaluation License | `9EE0266807493D875F7F7C0DEB54B97AFEC924C764B5DE16C148812F0C9D23AC` |
 
 ### Documentation & Specifications
 
 - [Dispatcher Event Contract Schema (Consolidated v1.0.0)](docs/Event_Contract_Schema.md)
+- [DFARS Data Rights Assertions](docs/DFARS_DATA_RIGHTS.md)
 - [docs/index.html](docs/index.html)
 
 ### Verifying Hashes Locally (PowerShell)
 ```powershell
-Get-FileHash -Algorithm SHA256 -Path "src\scheduler_kernel.cpp", "include\ao_modulation.hpp" | Format-Table -AutoSize
+Get-FileHash -Algorithm SHA256 -Path "src\scheduler_kernel.cpp", "include\ao_modulation.hpp", "include\dao_runtime_api.h", "docs\Event_Contract_Schema.md", "docs\DFARS_DATA_RIGHTS.md", "LICENSE" | Format-Table -AutoSize
 ```
 
 ---
@@ -106,3 +115,5 @@ cl /O2 /std:c++17 /openmp:experimental /EHsc /I include tests\test_modulation.cp
 ---
 
 ## 6. License & Intellectual Property Notice
+
+Dispatcher AO is proprietary software developed exclusively at private expense by Nascent Labs & Technologies, LLC. It is available for evaluation and inspection only under the terms of [LICENSE](LICENSE). U.S. Government use is subject to Restricted Rights under DFARS 252.227-7014 / 252.227-7017, as detailed in [docs/DFARS_DATA_RIGHTS.md](docs/DFARS_DATA_RIGHTS.md).
