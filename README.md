@@ -66,7 +66,7 @@ Dispatcher-AO/
 │   ├── index.html
 │   └── section3_appendix.md  # Software-level validation & compiler verification notes
 ├── LICENSE                   # Proprietary evaluation-only license and rights notice
-├── build.bat                 # Automated MSVC x64 environment discovery & build script
+├── build.bat                 # Builds and runs the MSVC x64 kernel and modulation test
 ├── .gitignore                # Binary and transient build artifact exclusion rules
 ├── MANIFEST.sha256           # Cryptographic hashes for deterministic builds
 └── README.md                 # Project documentation (this file)

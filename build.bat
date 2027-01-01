@@ -1,30 +1,30 @@
 @echo off
-set "VSVARS="
-for /f "delims=" %%i in ('
-    where /r "C:\Program Files\Microsoft Visual Studio\2022" vcvarsall.bat 2^>nul
-') do set "VSVARS=%%i"
+setlocal
+cd /d "%~dp0"
 
-if not defined VSVARS (
-    for /f "delims=" %%i in ('
-        where /r "C:\Program Files (x86)\Microsoft Visual Studio\2022" vcvarsall.bat 2^>nul
-    ') do set "VSVARS=%%i"
+set "VSVARS="
+for %%r in ("%ProgramFiles%" "%ProgramFiles(x86)%") do (
+    for /f "delims=" %%i in ('where /r "%%~r\Microsoft Visual Studio\2022" vcvarsall.bat 2^>nul') do set "VSVARS=%%i"
 )
 
 if not defined VSVARS (
-    echo [ERROR] vcvarsall.bat not found – please install VS2022 Build Tools.
+    echo [ERROR] vcvarsall.bat not found.
     exit /b 1
 )
 
-echo [ENV] Initializing MSVC environment via: %VSVARS%
-call "%VSVARS%" x64
+call "%VSVARS%" x64 || exit /b 1
 
-echo [BUILD] Initializing Dispatcher AO MSVC build sequence...
-rem Compile only the scheduler kernel (exclude test_modulation which also defines main)
-cl /O2 /std:c++17 /openmp:experimental /EHsc /I include src\scheduler_kernel.cpp /Fe:dispatcher_node.exe
-if %errorlevel% neq 0 (
-    echo [ERROR] Build failed.
-    exit /b %errorlevel%
-)
+if not exist build mkdir build
+echo Date: %DATE% %TIME%
+git rev-parse HEAD
+git status --short
 
-echo [SUCCESS] Build completed. Running executable...
-.\dispatcher_node.exe
+set "FLAGS=/O2 /std:c++17 /openmp:experimental /EHsc /I include /Fobuild\"
+echo Flags: %FLAGS%
+
+cl %FLAGS% src\scheduler_kernel.cpp /Febuild\dispatcher_node.exe || exit /b 1
+cl %FLAGS% tests\test_modulation.cpp /Febuild\test_modulation.exe || exit /b 1
+
+build\test_modulation.exe || (echo [FAIL] tests & exit /b 1)
+build\dispatcher_node.exe || (echo [FAIL] kernel & exit /b 1)
+echo [SUCCESS] Build and tests passed.
