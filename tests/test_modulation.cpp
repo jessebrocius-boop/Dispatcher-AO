@@ -9,34 +9,32 @@ int main() {
 
     auto matrix = DispatcherAO::generate_master_matrix();
 
-    // Verify boundary and octave keypoints
-    assert(std::abs(matrix[0].frequency - 55.0) < 1e-4);
-    assert(std::abs(matrix[5].frequency - 98.0) < 1e-2);
-    assert(std::abs(matrix[10].frequency - 174.61) < 1e-2);
-    assert(std::abs(matrix[15].frequency - 311.13) < 1e-2);
-    assert(std::abs(matrix[20].frequency - 554.37) < 1e-2);
-    assert(std::abs(matrix[24].frequency - 880.0) < 1e-4);
+    // Verify every geometric 2^(1/6) frequency step.
+    for (size_t i = 0; i < DispatcherAO::kNumLayers; ++i) {
+        double expected = 55.0 * std::pow(2.0, i / 6.0);
+        assert(std::abs(matrix[i].frequency - expected) < 1e-2);
+    }
     std::cout << "[PASS] Geometric 2^(1/6) frequency progression verified.\n";
 
-    // Verify continuity of impedance ratios across phases
+    // Verify the adjacent impedance-ratio difference bound.
     for (size_t i = 1; i < DispatcherAO::kNumLayers; ++i) {
         double delta_z = std::abs(matrix[i].z_ratio - matrix[i-1].z_ratio);
         assert(delta_z < 0.1);
     }
-    std::cout << "[PASS] Impedance ratio continuity verified.\n";
+    std::cout << "[PASS] Adjacent impedance-ratio difference < 0.1 verified.\n";
 
-    // Verify boundedness as Phi -> 0 (Soft Saturation Proof)
-    double A = 10.0;
-    double k = 1.0;
-    double x = 0.5;
-    double z = 1.2;
-    for (double phi = 1.0; phi >= 0.0; phi -= 0.1) {
-        double val = DispatcherAO::evaluate_modulation(A, k, x, phi, z);
-        assert(std::abs(val) <= A);
+    // Verify boundedness across sampled amplitudes, positions, layers, and phases.
+    for (double A : {0.1, 1.0, 10.0}) {
+        for (double x : {-100.0, -0.5, 0.0, 0.5, 100.0}) {
+            for (const auto& layer : matrix) {
+                for (double phi : {1.0, 0.1, 1e-6, 1e-12, 0.0}) {
+                    double v = DispatcherAO::evaluate_modulation(A, 1.0, x, phi, layer.z_ratio);
+                    assert(std::isfinite(v) && std::abs(v) <= A);
+                }
+            }
+        }
     }
-    double zero_phi_val = DispatcherAO::evaluate_modulation(A, k, x, 0.0, z);
-    assert(std::abs(zero_phi_val) <= A);
-    std::cout << "[PASS] Bounded output invariant (|out| <= A) verified at Phi -> 0.\n";
+    std::cout << "[PASS] Bounded output invariant (|out| <= A) verified at sampled inputs.\n";
 
     std::cout << "All modulation matrix unit tests passed successfully.\n";
     return 0;

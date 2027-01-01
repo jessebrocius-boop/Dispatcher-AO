@@ -82,8 +82,8 @@ Every telemetry vector processed by `ao_modulation` and `AolsKernel` must satisf
 | Invariant Identifier | Mathematical Formulation | Operational Enforcement | Verification Status |
 | :--- | :--- | :--- | :--- |
 | **I-01: Geometric Spectral Progression** | $f_n = f_0 \cdot 2^{n/6}$ | Exact 1/6-octave harmonic stepping from $55\text{ Hz}$ to $880\text{ Hz}$ across 25 discrete control layers (5 frequency bands). | **PASS** (`test_modulation.cpp`) |
-| **I-02: Impedance Ratio Continuity** | $\Delta \left( \frac{Z_{\text{inst}}}{Z_{\text{avg}}} \right) \in C^0$ | Smooth, non-singular impedance scaling across adjacent harmonic layers without step discontinuities. | **PASS** (`test_modulation.cpp`) |
-| **I-03: Bounded Output Stability** | $\lim_{\Phi \to 0^+} \vert\text{out}(\Phi)\vert \le A$ | Strict magnitude bounding under vanishing phase angle ($\Phi \to 0$); eliminates floating-point runaway. | **PASS** (`scheduler_kernel.cpp`) |
+| **I-02: Adjacent-Layer Difference Below 0.1** | $\lvert Z_i-Z_{i-1}\rvert < 0.1$ | Adjacent impedance ratios differ by less than 0.1 across all 24 transitions. | **PASS** (`test_modulation.cpp`) |
+| **I-03: Bounded at Sampled Inputs** | $\vert\text{out}(A,k,x,\Phi,Z)\vert \le A$ | Finite, bounded output checked across sampled amplitudes, positions, layers, and phase values. | **PASS** (`test_modulation.cpp`) |
 
 ---
 
